@@ -5,6 +5,19 @@
 - 生成器：仓库里的一个小 Node.js 脚本（`scripts/build.js`），只依赖 `markdown-it`、`gray-matter`、`highlight.js`
 - 不需要学模板语言，所有页面结构都在 `theme/templates.js`，样式在 `theme/assets/style.css`
 
+**设计参考**
+
+- [Andrej Karpathy blog](https://karpathy.github.io/)：Blog 列表页（日期 / 标题 / 摘要）和单篇文章页的排版
+- [Philipp Schmid](https://www.philschmid.de/)：顶栏、首页按年月分组的文章列表、分页和底部
+
+**日常更新，一条命令发布**
+
+```bash
+npm run deploy -- "新增文章：xxx"
+```
+
+会依次执行：构建检查 → `git add -A` → `git commit` → `git push`，推送后 GitHub Actions 自动发布。
+
 ---
 
 ## 1. 目录结构
@@ -34,7 +47,8 @@ blog-site/
 ├── scripts/
 │   ├── build.js              ← 构建：content/ → dist/
 │   ├── dev.js                ← 本地预览（自动重新构建）
-│   └── new-post.js           ← 新建文章
+│   ├── new-post.js           ← 新建文章
+│   └── publish.js            ← 一键发布（npm run deploy）
 ├── .github/workflows/deploy.yml  ← 自动部署
 └── dist/                     ← 构建输出（不提交到 git）
 ```
@@ -110,7 +124,22 @@ npm run build    # 只构建到 dist/
    git push -u origin main
    ```
 4. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-5. 之后每次 `git push` 到 `main`，Actions 会自动构建并发布，在仓库的 **Actions** 页可以看到进度，通常一分钟内完成。
+5. 之后每次推送到 `main`，Actions 会自动构建并发布，在仓库的 **Actions** 页可以看到进度，通常一分钟内完成。
+
+### 日常更新：一键发布
+
+```bash
+npm run deploy -- "提交说明"   # 例：npm run deploy -- "新增文章：hello world"
+npm run deploy                 # 不写说明时自动用 "Update blog 2026-12-12 21:30"
+```
+
+`scripts/publish.js` 会依次：
+
+1. 先本地构建一次，文章有错误（缺 title、日期写错、slug 重复等）就停下，不会推送坏的内容
+2. `git add -A` 并 `git commit`（没有改动就跳过）
+3. `git push origin <当前分支>`
+
+推送后在仓库的 **Actions** 页能看到发布进度。
 
 ## 6. 常见修改
 

@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node scripts/dev.js",
-    "new": "node scripts/new-post.js"
+    "new": "node scripts/new-post.js",
+    "deploy": "node scripts/publish.js"
   },
   "engines": {
     "node": ">=18"
