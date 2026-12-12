@@ -1,0 +1,20 @@
+{
+  "name": "blog-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal blog, built to static HTML and deployed to GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "new": "node scripts/new-post.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3"
+  }
+}
